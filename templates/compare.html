@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="compare-header mb-3">
+    <h3 class="mb-1">Resume Comparison</h3>
+    <p class="text-muted mb-0">Select multiple analyses to compare scores and skill coverage.</p>
+</div>
+<form method="get" action="{{ url_for('analysis.compare') }}">
+    <div class="mb-3">
+        <div class="card shadow-sm p-3">
+            <div class="row g-2">
+                {% for analysis in analyses %}
+                    <div class="col-md-4">
+                        <label class="compare-card d-block p-2 rounded">
+                            <input type="checkbox" class="form-check-input" name="analysis_ids" value="{{ analysis.id }}" {% if analysis.id|string in selected_ids %}checked{% endif %}>
+                            <div class="ms-3">
+                                <strong class="compare-card-title">{{ analysis.resume_name }}</strong>
+                                <div class="text-muted small">{{ analysis.job_title }}</div>
+                            </div>
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="mt-2 text-end">
+                <button type="submit" class="btn btn-primary">Show Comparison</button>
+            </div>
+        </div>
+    </div>
+</form>
+{% if comparison.radar %}
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card shadow-sm equal-height-card">
+                <div class="card-body">
+                    <h5 class="mb-2">Radar Comparison</h5>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm equal-height-card">
+                <div class="card-body">
+                    <h5 class="mb-2">Score Breakdown</h5>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+<script>
+    const comparison = {{ comparison|tojson }};
+    if (comparison.radar && comparison.radar.length) {
+        const labels = ['ATS', 'Match %', 'Quality', 'Matched Skills', 'Missing Skills'];
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels,
+                datasets: comparison.radar.map((item, index) => ({
+                    label: item.name,
+                    data: item.scores,
+                    fill: true,
+                    backgroundColor: `rgba(${50 + index * 50}, 123, 255, 0.2)`,
+                    borderColor: `rgba(${50 + index * 50}, 123, 255, 1)`
+                }))
+            },
+            options: { responsive: true, scales: { r: { beginAtZero: true, max: 100 } } }
+        });
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: comparison.names,
+                datasets: [{
+                    label: 'Match %', data: comparison.radar.map(record => record.scores[1]),
+                    backgroundColor: 'rgba(13, 110, 253, 0.7)'
+                }, {
+                    label: 'ATS', data: comparison.radar.map(record => record.scores[0]),
+                    backgroundColor: 'rgba(25, 135, 84, 0.7)'
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+    }
+</script>
+{% endblock %}

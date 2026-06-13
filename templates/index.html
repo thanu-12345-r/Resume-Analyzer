@@ -1,0 +1,40 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5 text-center">
+                <h1 class="display-5 mb-3">Resume Analyzer</h1>
+                <p class="lead text-muted mb-4">Secure recruiter-grade resume intelligence for ATS, skill matching, quality scoring, and actionable recommendations.</p>
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-right-to-bracket me-2"></i>Login</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary btn-lg"><i class="fa-solid fa-user-plus me-2"></i>Register</a>
+                </div>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-3 mt-4">
+            <div class="col">
+                <div class="feature-card p-4 rounded shadow-sm h-100">
+                    <i class="fa-solid fa-award fa-2x text-primary mb-3"></i>
+                    <h5>ATS Score</h5>
+                    <p>Measure compatibility and discover missing skills for better job matches.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="feature-card p-4 rounded shadow-sm h-100">
+                    <i class="fa-solid fa-file-export fa-2x text-success mb-3"></i>
+                    <h5>Reports</h5>
+                    <p>Export detailed PDF and Excel reports for every resume analysis.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="feature-card p-4 rounded shadow-sm h-100">
+                    <i class="fa-solid fa-brain fa-2x text-warning mb-3"></i>
+                    <h5>Advanced Insights</h5>
+                    <p>Detect contact info, education, experience, certifications, projects and skill gaps.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

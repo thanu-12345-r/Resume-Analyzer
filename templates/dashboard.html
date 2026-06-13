@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid py-4">
+
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">Recruiter Dashboard</h2>
+    <p class="text-muted mb-0">Hello {{ current_user.username }}, here are your latest resume insights.</p>
+  </div>
+  <a href="{{ url_for('analysis.analyze') }}" class="btn btn-primary btn-lg mt-3 mt-lg-0">Analyze New Resume</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <small class="text-uppercase text-muted">Total Analyses</small>
+      <h2 class="mt-2">{{ total }}</h2>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <small class="text-uppercase text-muted">Average ATS</small>
+      <h2 class="mt-2">{{ average_score }}%</h2>
+      <div class="progress"><div class="progress-bar" style="width:{{ average_score }}%"></div></div>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <small class="text-uppercase text-muted">Highest Match</small>
+      <h2 class="mt-2">{{ highest_match }}%</h2>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <small class="text-uppercase text-muted">Last Updated</small>
+      <h5 class="mt-2">{{ latest_analysis.pretty_date() if latest_analysis else 'N/A' }}</h5>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5>Resume Strength</h5>
+      <h1>{{ latest_analysis.match_percent if latest_analysis else average_score }}%</h1>
+      <div class="progress mb-3">
+        <div class="progress-bar bg-success" style="width:{{ latest_analysis.match_percent if latest_analysis else average_score }}%"></div>
+      </div>
+      <p class="mb-1"><strong>Role:</strong> {{ latest_analysis.job_title if latest_analysis else 'N/A' }}</p>
+      <p class="mb-0 text-muted">Improve keywords and quantified achievements.</p>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5>Missing Skills</h5>
+      {% if missing_skills %}
+      {% for skill in missing_skills[:8] %}
+      <span class="badge bg-danger me-1 mb-2">{{ skill }}</span>
+      {% endfor %}
+      {% else %}
+      <p class="text-muted">No missing skills detected.</p>
+      {% endif %}
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h5>Suggested Skills</h5>
+      {% if suggested_skills %}
+      {% for skill in suggested_skills[:8] %}
+      <span class="badge bg-success me-1 mb-2">{{ skill }}</span>
+      {% endfor %}
+      {% else %}
+      <p class="text-muted">No suggestions available.</p>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+          <h5 class="mb-0">Recent Analyses</h5>
+          <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">Resume Actions</button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{ url_for('analysis.analyze') }}">Analyze Resume</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('analysis.history') }}">View History</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('analysis.compare') }}">Compare Resumes</a></li>
+            </ul>
+          </div>
+        </div>
+
+        {% if analyses %}
+        {% for analysis in analyses %}
+        <div class="border rounded p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h6 class="mb-1">{{ analysis.resume_name }}</h6>
+              <small class="text-muted">{{ analysis.job_title }} • {{ analysis.pretty_date() }}</small><br>
+              <span class="badge bg-primary mt-2">{{ analysis.match_percent }}% Match</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="{{ url_for('analysis.download_pdf', analysis_id=analysis.id) }}" class="btn btn-outline-primary btn-sm">PDF</a>
+              <a href="{{ url_for('analysis.download_excel', analysis_id=analysis.id) }}" class="btn btn-outline-success btn-sm">Excel</a>
+              <button class="btn btn-outline-danger btn-sm delete-btn-dashboard"
+                data-analysis-id="{{ analysis.id }}"
+                data-analysis-name="{{ analysis.resume_name }}">Delete</button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-muted">No analyses available.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h5>Resume Statistics</h5>
+        <div class="d-flex justify-content-between"><span>Latest</span><strong>{{ latest_analysis.match_percent if latest_analysis else 'N/A' }}%</strong></div>
+        <div class="d-flex justify-content-between"><span>Average</span><strong>{{ average_score }}%</strong></div>
+        <div class="d-flex justify-content-between"><span>Highest</span><strong>{{ highest_match }}%</strong></div>
+        <div class="d-flex justify-content-between"><span>Total</span><strong>{{ total }}</strong></div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>ATS Improvement Tips</h5>
+        <ul class="mb-0">
+          <li>Use job description keywords.</li>
+          <li>Add measurable achievements.</li>
+          <li>Keep formatting ATS friendly.</li>
+          <li>Highlight technical skills.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="mb-3">Recent Performance Overview</h5>
+    <div class="row g-3">
+      <div class="col-md-3"><div class="border rounded p-3 h-100"><strong>Top Role</strong><br>{{ latest_analysis.job_title if latest_analysis else 'N/A' }}</div></div>
+      <div class="col-md-3"><div class="border rounded p-3 h-100"><strong>Quality</strong><br>{{ latest_analysis.resume_quality if latest_analysis else 'N/A' }}</div></div>
+      <div class="col-md-3"><div class="border rounded p-3 h-100"><strong>Focus</strong><br>Keywords & Results</div></div>
+      <div class="col-md-3"><div class="border rounded p-3 h-100"><strong>Next Step</strong><br>Analyze Again</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+{% endblock %}

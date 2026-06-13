@@ -1,0 +1,234 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="row gx-4 gy-4">
+    <!-- Left Column -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-3">
+                <div>
+                    <h3 class="mb-2">Resume Overview</h3>
+                    <p class="text-muted mb-0">Insights for <strong>{{ analysis.resume_name }}</strong> from your latest resume review.</p>
+                </div>
+                <span class="badge bg-success fs-6 py-2 px-3">{{ analysis.resume_strength }}</span>
+            </div>
+
+            <div class="row gx-3 gy-3 mt-4">
+                <div class="col-sm-6">
+                    <div class="analysis-card card rounded h-100 p-4">
+                        <div class="analysis-card-title">
+                            <h6 class="mb-0">Match Percentage</h6>
+                            <span class="text-muted small">vs Job Description</span>
+                        </div>
+                        <div class="metric-value display-6 mb-3">{{ analysis.match_percent }}%</div>
+                        <div class="analysis-progress mb-2">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ analysis.match_percent }}%;"></div>
+                        </div>
+                        <small class="text-muted">Higher match improves your chance of passing ATS screening.</small>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="analysis-card card rounded h-100 p-4">
+                        <div class="analysis-card-title">
+                            <h6 class="mb-0">ATS Score</h6>
+                            <span class="text-muted small">Resume optimization</span>
+                        </div>
+                        <div class="metric-value display-6 mb-3">{{ analysis.ats_score }}%</div>
+                        <div class="analysis-progress mb-2">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ analysis.ats_score }}%;"></div>
+                        </div>
+                        <small class="text-muted">Use the score and roadmap below to make targeted improvements.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row gx-3 gy-3">
+            <div class="col-12">
+                <div class="card shadow-sm p-4 mb-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="fa-solid fa-shield-halved fa-lg text-primary"></i>
+                        <h5 class="mb-0">Resume Strength Meter</h5>
+                    </div>
+                    <div class="analysis-metric">
+                        <div class="metric-label">Technical Skills <span class="metric-value">{{ analysis.match_percent }}%</span></div>
+                        <div class="analysis-progress"><div class="progress-bar bg-primary" style="width: {{ analysis.match_percent }}%;"></div></div>
+                    </div>
+                    <div class="analysis-metric">
+                        <div class="metric-label">Projects <span class="metric-value">{{ analysis.resume_quality }}%</span></div>
+                        <div class="analysis-progress"><div class="progress-bar bg-info" style="width: {{ analysis.resume_quality }}%;"></div></div>
+                    </div>
+                    <div class="analysis-metric">
+                        <div class="metric-label">Education <span class="metric-value">{% if analysis.completeness == 'Complete' %}85{% else %}70{% endif %}%</span></div>
+                        <div class="analysis-progress"><div class="progress-bar bg-warning" style="width: {% if analysis.completeness == 'Complete' %}85{% else %}70{% endif %}%;"></div></div>
+                    </div>
+                    <div class="analysis-metric mb-0">
+                        <div class="metric-label">ATS Optimization <span class="metric-value">{{ analysis.ats_score }}%</span></div>
+                        <div class="analysis-progress"><div class="progress-bar bg-success" style="width: {{ analysis.ats_score }}%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm p-4 mb-4 h-100">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="fa-solid fa-road-barrier fa-lg text-info"></i>
+                        <h5 class="mb-0">ATS Improvement Roadmap</h5>
+                    </div>
+                    <ul class="roadmap-list mt-3 mb-0">
+                        <li><i class="fa-solid fa-check-circle text-primary"></i>Learn Django</li>
+                        <li><i class="fa-solid fa-check-circle text-primary"></i>Learn PostgreSQL</li>
+                        <li><i class="fa-solid fa-check-circle text-primary"></i>Build REST APIs</li>
+                        <li><i class="fa-solid fa-check-circle text-primary"></i>Add AWS Projects</li>
+                        <li><i class="fa-solid fa-check-circle text-primary"></i>Improve Resume Keywords</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm p-4 mb-4 h-100">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i class="fa-solid fa-comments-question fa-lg text-success"></i>
+                        <h5 class="mb-0">Interview Preparation</h5>
+                    </div>
+                    <ul class="prep-list mt-3 mb-0">
+                        <li><i class="fa-solid fa-check text-success"></i>Explain Python OOPs</li>
+                        <li><i class="fa-solid fa-check text-success"></i>Difference between Flask and Django</li>
+                        <li><i class="fa-solid fa-check text-success"></i>What is SQL JOIN?</li>
+                        <li><i class="fa-solid fa-check text-success"></i>Explain REST API</li>
+                        <li><i class="fa-solid fa-check text-success"></i>Describe your projects</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm p-4 mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <i class="fa-solid fa-lightbulb fa-lg text-warning"></i>
+                <h5 class="mb-0">Career Recommendations</h5>
+            </div>
+            <ul class="recommendation-list mt-3 mb-0">
+                <li><i class="fa-solid fa-check text-success"></i>Python Developer</li>
+                <li><i class="fa-solid fa-check text-success"></i>Backend Developer</li>
+                <li><i class="fa-solid fa-check text-success"></i>Flask Developer</li>
+                <li><i class="fa-solid fa-check text-success"></i>Junior Software Engineer</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-4">
+        <div class="result-sidebar d-flex flex-column gap-4">
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3"><i class="fa-solid fa-address-card me-2"></i>Contact Information</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                        <strong class="d-block mb-1">Name</strong>
+                        <span class="text-muted">{{ analysis.contact_info.name or '—' }}</span>
+                    </li>
+                    <li class="mb-3">
+                        <strong class="d-block mb-1">Email</strong>
+                        <span class="text-muted">{{ analysis.contact_info.email or '—' }}</span>
+                    </li>
+                    <li class="mb-3">
+                        <strong class="d-block mb-1">Phone</strong>
+                        <span class="text-muted">{{ analysis.contact_info.phone or '—' }}</span>
+                    </li>
+                    {% if analysis.contact_info.linkedin %}
+                    <li class="mb-3">
+                        <strong class="d-block mb-1">LinkedIn</strong>
+                        <a href="{{ analysis.contact_info.linkedin }}" target="_blank" rel="noopener" class="text-primary">
+                            <i class="fa-solid fa-external-link me-1"></i>View Profile
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if analysis.contact_info.github %}
+                    <li class="mb-3">
+                        <strong class="d-block mb-1">GitHub</strong>
+                        <a href="{{ analysis.contact_info.github }}" target="_blank" rel="noopener" class="text-primary">
+                            <i class="fa-solid fa-external-link me-1"></i>View Profile
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3"><i class="fa-solid fa-chart-pie me-2"></i>Skill Coverage</h5>
+                <div class="chart-card equal-card mb-3 d-flex align-items-center justify-content-center" style="background: transparent; border: none; box-shadow: none; min-height: 250px;">
+                    <canvas id="skillChart" data-matched="{{ analysis.matched_skills|length }}" data-missing="{{ analysis.missing_skills|length }}"></canvas>
+                </div>
+                <div class="d-flex justify-content-between small text-muted">
+                    <span><i class="fa-circle text-success me-2" style="font-size: 0.5rem;"></i>Matched: <strong>{{ analysis.matched_skills|length }}</strong></span>
+                    <span><i class="fa-circle text-danger me-2" style="font-size: 0.5rem;"></i>Missing: <strong>{{ analysis.missing_skills|length }}</strong></span>
+                </div>
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3"><i class="fa-solid fa-check-circle text-success me-2"></i>Matched Skills</h5>
+                {% if analysis.matched_skills and analysis.matched_skills|length > 0 %}
+                    <div class="mt-3">
+                        {% for skill in analysis.matched_skills %}
+                            <span class="badge-skill">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="mb-0 text-muted small mt-3">No matching skills found. Consider highlighting relevant experience.</p>
+                {% endif %}
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3"><i class="fa-circle text-danger me-2"></i>Missing Skills</h5>
+                {% if analysis.missing_skills and analysis.missing_skills|length > 0 %}
+                    <div class="mt-3">
+                        {% for skill in analysis.missing_skills %}
+                            <span class="badge-skill badge-skill-missing">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    <small class="text-muted d-block mt-3">Consider learning these skills to improve your candidacy.</small>
+                {% else %}
+                    <p class="mb-0 text-muted small mt-3">✓ You have all the required skills!</p>
+                {% endif %}
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3"><i class="fa-solid fa-graduation-cap me-2"></i>Learning Path</h5>
+                {% if analysis.skill_gap and analysis.skill_gap.learning_recommendations and analysis.skill_gap.learning_recommendations|length > 0 %}
+                    <ul class="list-group list-group-flush mt-3">
+                        {% for suggestion in analysis.skill_gap.learning_recommendations[:3] %}
+                            <li class="list-group-item px-0 py-2 border-bottom small">{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="mb-0 text-muted small mt-3">Use the roadmap above to strengthen your next career steps.</p>
+                {% endif %}
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3"><i class="fa-solid fa-file-export me-2"></i>Export & Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('analysis.download_pdf', analysis_id=record.id) }}" class="btn btn-outline-primary btn-sm" title="Download PDF report">
+                        <i class="fa-solid fa-file-pdf me-2"></i>Download PDF
+                    </a>
+                    <a href="{{ url_for('analysis.download_excel', analysis_id=record.id) }}" class="btn btn-outline-success btn-sm" title="Download Excel report">
+                        <i class="fa-solid fa-file-excel me-2"></i>Download Excel
+                    </a>
+                    <button class="btn btn-outline-danger btn-sm delete-btn-result" data-analysis-id="{{ record.id }}" data-analysis-name="{{ record.resume_name }}" type="button" title="Delete this analysis">
+                        <i class="fa-solid fa-trash-can me-2"></i>Delete Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Make comparison data available globally if needed
+if (typeof comparisonData === 'undefined') {
+    window.comparisonData = {
+        matched: {{ analysis.matched_skills|length }},
+        missing: {{ analysis.missing_skills|length }}
+    };
+}
+</script>
+{% endblock %}

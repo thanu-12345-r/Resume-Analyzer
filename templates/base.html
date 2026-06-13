@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="Resume Analyzer - ATS scoring, skill matching, and career insights">
+    <meta name="theme-color" content="#2563eb">
+    <title>{{ title or 'Resume Analyzer' }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-light" data-theme="light">
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay d-none">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('analysis.dashboard') if current_user.is_authenticated else url_for('analysis.home') }}">
+                <i class="fa-solid fa-file-lines me-2"></i>Resume Analyzer
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('analysis.dashboard') }}" title="Go to Dashboard"><i class="fa-solid fa-house me-1"></i>Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('analysis.analyze') }}" title="Analyze a resume"><i class="fa-solid fa-upload me-1"></i>Analyze</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('analysis.history') }}" title="View analysis history"><i class="fa-solid fa-history me-1"></i>History</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('analysis.compare') }}" title="Compare resumes"><i class="fa-solid fa-code-compare me-1"></i>Compare</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.logout') }}" title="Logout"><i class="fa-solid fa-right-from-bracket me-1"></i>Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}" title="Sign in to your account"><i class="fa-solid fa-right-to-bracket me-1"></i>Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}" title="Create a new account"><i class="fa-solid fa-user-plus me-1"></i>Register</a></li>
+                    {% endif %}
+                    <!-- Theme Toggle -->
+                    <li class="nav-item ms-lg-3">
+                        <div class="form-check form-switch text-white">
+                            <input class="form-check-input" type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+                            <label class="form-check-label small text-white ms-2" for="theme-toggle">
+                                <i class="fa-solid fa-moon me-1"></i>Dark
+                            </label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="py-4 py-md-5">
+        <div class="container">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-4" role="region" aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                                <i class="fa-solid fa-circle-{{ 'check' if category == 'success' else 'exclamation' if category == 'warning' else 'info' }} me-2"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Page Content -->
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-auto">
+        <div class="container">
+            <div class="row gy-3">
+                <div class="col-12 col-md-auto">
+                    <h5><i class="fa-solid fa-file-lines me-2"></i>Resume Analyzer</h5>
+                    <p class="mb-0">Helping job seekers improve resumes with ATS scoring, skill matching, and career insights.</p>
+                </div>
+                <div class="col-12 col-md-auto ms-md-auto text-md-end">
+                    <p class="mb-0 small">© 2026 Resume Analyzer. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

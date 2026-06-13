@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h3>Analysis History</h3>
+        <p class="text-muted">Track previous resumes and export results.</p>
+    </div>
+    <div class="col-md-4 d-flex justify-content-end">
+        <div class="history-search-wrapper">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fa-solid fa-search"></i></span>
+                <input id="history-search" type="text" class="form-control" placeholder="Search by resume, job title or date" value="{{ search_value }}">
+            </div>
+        </div>
+    </div>
+</div>
+{% if analyses %}
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Resume</th>
+                    <th>Job Title</th>
+                    <th>Match</th>
+                    <th>ATS</th>
+                    <th>Strength</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for analysis in analyses %}
+                    <tr class="history-row">
+                        <td>{{ analysis.resume_name }}</td>
+                        <td class="text-muted small">{{ analysis.job_title }}</td>
+                        <td><strong>{{ analysis.match_percent }}%</strong></td>
+                        <td><span class="badge bg-light text-dark">{{ analysis.ats_score }}%</span></td>
+                        <td>{{ analysis.resume_strength }}</td>
+                        <td class="text-muted small">{{ analysis.pretty_date() }}</td>
+                        <td>
+                            <a href="{{ url_for('analysis.download_pdf', analysis_id=analysis.id) }}" class="btn btn-sm btn-outline-primary me-1">PDF</a>
+                            <a href="{{ url_for('analysis.download_excel', analysis_id=analysis.id) }}" class="btn btn-sm btn-outline-success me-1">Excel</a>
+                            <button class="btn btn-sm btn-outline-danger delete-btn" data-analysis-id="{{ analysis.id }}" data-analysis-name="{{ analysis.resume_name }}" type="button">Delete</button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="card shadow-sm p-4">
+        <p class="mb-0">No history yet. Analyze a resume to begin tracking your progress.</p>
+    </div>
+{% endif %}
+{% endblock %}

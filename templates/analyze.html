@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5">
+                <h3 class="mb-4">Resume Analysis</h3>
+                <form id="analysis-form" action="{{ url_for('analysis.analyze') }}" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Resume PDF</label>
+                        <input class="form-control" type="file" name="resume" accept="application/pdf" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Job Title (Optional)</label>
+                        <input class="form-control" type="text" name="job_title" placeholder="e.g. Python Developer">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Job Description</label>
+                        <textarea class="form-control" name="jd" rows="8" placeholder="Paste your job description here" required></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-lg" type="submit"><i class="fa-solid fa-play me-2"></i>Start Analysis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
