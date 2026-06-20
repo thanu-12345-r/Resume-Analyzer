@@ -11,3 +11,5 @@ WTForms==3.0.1
 email-validator==2.0.0
 setuptools>=70.0.0
 wheel
+numpy==1.26.4
+gunicorn==23.0.0
